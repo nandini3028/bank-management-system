@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard - Bank System</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        .dashboard {
+    display: flex;
+    min-height: 100vh;
+}
+
+
+.sidebar {
+    width: 200px;
+    background: #1e3a8a;
+    color: white;
+    padding: 20px;
+}
+
+.sidebar h2 {
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+.sidebar div {
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.sidebar div:hover {
+    background: rgba(255,255,255,0.15);
+}
+
+
+.main {
+    flex: 1;
+    padding: 20px;
+    background: #f4f6f9;
+    margin-top: 55px;
+    
+}
+
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.box {
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+.box h3 {
+    font-size: 14px;
+    color: gray;
+}
+
+.box h1, .box h2 {
+    font-size: 20px;
+}
+
+
+input {
+    width: 50%;
+    padding: 8px;
+    margin-top: 8px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+
+button {
+    padding: 6px 10px;
+    font-size: 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    color: white;
+    width: auto;   
+}
+.deposit-btn {
+    background: #22c55e;
+}
+
+.withdraw-btn {
+    background: #ef4444;
+}
+
+/* SECTION BOXES */
+.section {
+    margin-top: 15px;
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+}
+        </style>
+
+</head>
+
+<body>
+
+
+<div class="dashboard">
+
+    
+    <div class="sidebar">
+        <h2>🏦 Bank</h2>
+        
+        <div onclick="showHistory()"class="hist" id="history-list">History</div>
+        <div onclick="logout()">Logout</div>
+    </div>
+
+    
+    <div class="main">
+
+        <div class="cards">
+
+<div class="box" >
+    <h3>Balance</h3>
+    <h1 id="balance"></h1>
+</div>
+
+<div class="box">
+    <h3>Account no.</h3>
+    <h2 id="account"></h2>
+</div>
+
+<div class="box">
+    <h3>Transactions</h3>
+    <h2 id="transaction"></h2>
+</div>
+        </div>
+
+      
+        <div class="section">
+            <h3>Deposit</h3>
+            <input type="number" placeholder="Enter amount">
+            <button class="deposit-btn">Deposit</button>
+        </div>
+
+        <!-- WITHDRAW -->
+        <div class="section">
+            <h3>Withdraw</h3>
+            <input type="number" placeholder="Enter amount">
+            <button class="withdraw-btn">Withdraw</button>
+        </div>
+
+    </div>
+
+</div>
+<script src="dashboard.js"></script>
+</body>
+</html>
